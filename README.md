@@ -1,9 +1,29 @@
-# Zotero Plugin Template
+# Zotero Collection TSV Exporter
 
 [![zotero target version](https://img.shields.io/badge/Zotero-7-green?style=flat-square&logo=zotero&logoColor=CC2936)](https://www.zotero.org)
 [![Using Zotero Plugin Template](https://img.shields.io/badge/Using-Zotero%20Plugin%20Template-blue?style=flat-square&logo=github)](https://github.com/windingwind/zotero-plugin-template)
 
-This is a plugin template for [Zotero](https://www.zotero.org/).
+This Zotero plugin exports metadata for a named collection to a TSV file.
+
+## Usage
+
+1. Open the plugin preferences in Zotero.
+2. Set the target collection name.
+3. Set the output TSV file path, or leave it blank to write to your home directory.
+4. Click `Export now`.
+
+You can also right-click a collection in Zotero's collection tree to use:
+
+- `Export current collection TSV`
+- `Export current collection and subcollections TSV`
+
+## Field Notes
+
+The impact-factor related columns in the TSV output are read from Zotero item metadata that has already been collected by the Green Frog plugin. This exporter does not fetch journal metrics itself.
+
+- `影响因子`
+- `5年影响因子`
+- `JCR分区`
 
 [English](README.md) | [简体中文](doc/README-zhCN.md) | [Français](doc/README-frFR.md)
 

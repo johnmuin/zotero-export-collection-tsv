@@ -1,5 +1,8 @@
-pref-title = 插件模板设置示例
-pref-enable =
-    .label = 开启
-pref-input = 输入
+pref-title = TSV 导出设置
+pref-target-collection = 目标分类
+pref-output-path = TSV 输出文件
+pref-include-subcollections =
+    .label = 包含子分类
+pref-export-now =
+    .label = 立即导出
 pref-help = { $name } Build { $version } { $time }

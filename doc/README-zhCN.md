@@ -128,6 +128,19 @@ Obsidian 风格的指令输入模块，它通过接受文本来运行插件，�
 
 ## 快速上手
 
+## 字段说明
+
+导出的 TSV 中，以下影响因子相关字段依赖 Green Frog 插件预先采集并写入到 Zotero 条目 `Extra` 字段中。本插件本身不负责抓取这些期刊指标。
+
+- `影响因子`
+- `5年影响因子`
+- `JCR分区`
+
+你也可以在 Zotero 左侧分类树上右键分类，直接使用：
+
+- `导出当前分类 TSV`
+- `导出当前分类及子分类 TSV`
+
 ### 0 环境要求
 
 1. 安装 [beta 版 Zotero](https://www.zotero.org/support/beta_builds)

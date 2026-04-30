@@ -7,8 +7,9 @@
 declare namespace _ZoteroTypes {
   interface Prefs {
     PluginPrefsMap: {
-      "enable": boolean;
-      "input": string;
+      "targetCollection": string;
+      "outputPath": string;
+      "includeSubcollections": boolean;
     };
   }
 }
