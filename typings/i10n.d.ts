@@ -20,10 +20,8 @@ export type FluentMessageId =
   | 'menuitem-label'
   | 'menuitem-submenulabel'
   | 'menupopup-label'
-  | 'pref-export-now'
   | 'pref-help'
   | 'pref-include-subcollections'
   | 'pref-output-path'
-  | 'pref-target-collection'
   | 'pref-title'
   | 'prefs-title';

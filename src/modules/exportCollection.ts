@@ -15,10 +15,8 @@ type CollectionLike = Zotero.Collection & {
 
 export async function exportCollectionMetadata(options: ExportOptions = {}) {
   const targetCollectionID = options.targetCollectionID;
-  const targetCollectionName = (
-    options.targetCollection ?? String(getPref("targetCollection") || "")
-  ).trim();
-  if (!targetCollectionID && !targetCollectionName) {
+  const configuredCollectionName = (options.targetCollection ?? "").trim();
+  if (!targetCollectionID && !configuredCollectionName) {
     throw new Error(getString("export-target-empty"));
   }
 
@@ -42,14 +40,15 @@ export async function exportCollectionMetadata(options: ExportOptions = {}) {
   try {
     const targetCollection = targetCollectionID
       ? findCollectionByID(targetCollectionID)
-      : findCollectionByName(targetCollectionName);
+      : findCollectionByName(configuredCollectionName);
     if (!targetCollection) {
       throw new Error(
         getString("export-target-not-found", {
-          args: { name: targetCollectionName },
+          args: { name: configuredCollectionName },
         }),
       );
     }
+    const targetCollectionName = targetCollection.name || configuredCollectionName;
 
     const collections = includeSubcollections
       ? [targetCollection, ...getDescendantCollections(targetCollection.id)]
@@ -70,18 +69,18 @@ export async function exportCollectionMetadata(options: ExportOptions = {}) {
       rows.push(buildRow(item));
     }
 
-    const finalOutputPath = outputPath || resolveDefaultOutputPath(targetCollectionName);
-    await Zotero.File.putContentsAsync(finalOutputPath, rows.join("\n"));
+    const finalOutputFile = resolveOutputFile(outputPath, targetCollectionName);
+    await Zotero.File.putContentsAsync(finalOutputFile, rows.join("\n"));
 
     popupWin.changeLine({
       progress: 100,
       text: getString("export-finished", {
-        args: { count: itemMap.size, path: finalOutputPath },
+        args: { count: itemMap.size, path: finalOutputFile.path },
       }),
     });
     popupWin.startCloseTimer(5000);
 
-    return { count: itemMap.size, path: finalOutputPath };
+    return { count: itemMap.size, path: finalOutputFile.path };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     popupWin.changeLine({
@@ -298,13 +297,49 @@ function sanitizeFileName(name: string) {
   return name.replace(/[\\/:*?"<>|]/g, "_").trim() || "collection";
 }
 
-function resolveDefaultOutputPath(collectionName: string) {
-  const os = ztoolkit.getGlobal("OS") as
-    | { Constants?: { Path?: { homeDir?: string } } }
-    | undefined;
-  const homeDir = os?.Constants?.Path?.homeDir;
+function resolveOutputFile(rawOutputPath: string, collectionName: string) {
+  const homeDir = getHomeDir();
   const safeName = sanitizeFileName(collectionName);
-  return homeDir
-    ? `${homeDir}/${safeName}_metadata.tsv`
-    : `${safeName}_metadata.tsv`;
+  const defaultFileName = `${safeName}_metadata.tsv`;
+  const normalized = rawOutputPath.trim();
+
+  if (!normalized) {
+    const file = homeDir.clone();
+    file.append(defaultFileName);
+    return file;
+  }
+
+  if (PathUtils.isAbsolute(normalized)) {
+    return makeFile(PathUtils.normalize(normalized));
+  }
+
+  const file = homeDir.clone();
+  for (const part of normalized.split(/[\\/]+/).filter(Boolean)) {
+    file.append(part);
+  }
+  return file;
+}
+
+function makeFile(path: string) {
+  return Zotero.File.pathToFile(path);
+}
+
+function getHomeDir() {
+  const fileUtils = ztoolkit.getGlobal("FileUtils") as
+    | { getDir?: (key: string, pathArray: string[]) => nsIFile }
+    | undefined;
+  const homeDir = fileUtils?.getDir?.("Home", []);
+  if (homeDir) {
+    return homeDir;
+  }
+
+  const os = ztoolkit.getGlobal("OS") as
+    | { Constants?: { Path?: { homeDir?: string; profileDir?: string; tmpDir?: string } } }
+    | undefined;
+  const fallbackPath =
+    os?.Constants?.Path?.homeDir ||
+    os?.Constants?.Path?.profileDir ||
+    os?.Constants?.Path?.tmpDir ||
+    PathUtils.tempDir;
+  return Zotero.File.pathToFile(fallbackPath);
 }

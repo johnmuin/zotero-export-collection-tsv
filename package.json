@@ -1,8 +1,8 @@
 {
   "name": "zotero-export-collection-tsv",
   "type": "module",
-  "version": "3.1.0",
-  "description": "Export Zotero collection metadata to TSV",
+  "version": "1.0.0",
+  "description": "Export Zotero collections to TSV with Green Frog metadata support",
   "config": {
     "addonName": "Zotero Collection TSV Exporter",
     "addonID": "collectiontsvexporter@dreamingxu",
@@ -12,13 +12,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/windingwind/zotero-plugin-template.git"
+    "url": "git+https://github.com/johnmuin/zotero-export-collection-tsv.git"
   },
-  "author": "dreamingxu",
+  "author": "johnmuin",
   "bugs": {
-    "url": "https://github.com/windingwind/zotero-plugin-template/issues"
+    "url": "https://github.com/johnmuin/zotero-export-collection-tsv/issues"
   },
-  "homepage": "https://github.com/windingwind/zotero-plugin-template#readme",
+  "homepage": "https://github.com/johnmuin/zotero-export-collection-tsv#readme",
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "start": "zotero-plugin serve",

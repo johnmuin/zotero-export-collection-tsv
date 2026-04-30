@@ -2,6 +2,8 @@
 
 A Zotero plugin that exports collection metadata to a TSV file.
 
+Compatible with Zotero 9.
+
 ## What it exports
 
 The TSV includes:
@@ -29,15 +31,9 @@ The impact-factor fields are read from Zotero item `Extra` data that has already
 
 ## How to use
 
-1. Open the plugin preferences in Zotero.
-2. Set the target collection name.
-3. Set the output TSV path, or leave it blank to write to your home directory.
-4. Click `Export now`.
-
-You can also right-click a collection in Zotero's collection tree and use:
-
-- `Export current collection TSV`
-- `Export current collection and subcollections TSV`
+1. Right-click a collection in Zotero's collection tree.
+2. Choose `Export current collection TSV` or `Export current collection and subcollections TSV`.
+3. Set the output TSV path in plugin preferences, or leave it blank to write to your home directory.
 
 ## Build
 

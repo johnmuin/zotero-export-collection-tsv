@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="416" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F4C81"/>
+      <stop offset="1" stop-color="#18A0AA"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="184" y1="152" x2="328" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9F4F3"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="252" y1="232" x2="372" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F4C81"/>
+      <stop offset="1" stop-color="#18A0AA"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="232" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="white" fill-opacity="0.08"/>
+  <rect x="138" y="118" width="176" height="276" rx="28" fill="url(#sheet)" stroke="white" stroke-width="10"/>
+  <path d="M282 118V178C282 187.941 290.059 196 300 196H314" stroke="#B6E8E5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 192H268" stroke="#0F4C81" stroke-width="14" stroke-linecap="round"/>
+  <path d="M188 232H268" stroke="#0F4C81" stroke-width="14" stroke-linecap="round"/>
+  <path d="M188 272H246" stroke="#0F4C81" stroke-width="14" stroke-linecap="round"/>
+  <path d="M188 318H246" stroke="#0F4C81" stroke-width="14" stroke-linecap="round"/>
+  <rect x="320" y="182" width="98" height="148" rx="26" fill="#0E2E4D" fill-opacity="0.96"/>
+  <path d="M346 228H400" stroke="url(#arrow)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M372 202L402 232L372 262" stroke="url(#arrow)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346 286H398" stroke="#8BE7E4" stroke-width="16" stroke-linecap="round" stroke-dasharray="18 14"/>
+  <text x="182" y="356" fill="#0F4C81" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" letter-spacing="4">TSV</text>
+  <path d="M150 392C184 412 232 424 256 424C280 424 328 412 362 392" stroke="white" stroke-opacity="0.7" stroke-width="10" stroke-linecap="round"/>
+</svg>
